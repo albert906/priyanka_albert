@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Romantic Proposal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Times New Roman', serif;
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url("https://images.unsplash.com/photo-1524504388940-b1c1722653e1");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    text-align: center;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Header */
+.header {
+    font-size: 26px;
+    font-weight: bold;
+    padding: 20px;
+    background: linear-gradient(to right, #0066ff, #ff4da6);
+    color: white;
+}
+
+/* Watermark */
+.watermark {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff2f6d;
+    text-shadow: 0 0 15px #ff9bb3;
+    animation: glow 2s infinite alternate;
+}
+
+.watermark span {
+    display: block;
+}
+
+@keyframes glow {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+/* Sections */
+.section {
+    display: none;
+    padding: 30px;
+}
+
+.section.active {
+    display: block;
+}
+
+/* Questions */
+.question {
+    color: red;
+    font-weight: bold;
+    font-size: 22px;
+    margin: 25px 0;
+}
+
+/* Buttons */
+.btn {
+    padding: 14px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 40px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+.yes {
+    background: linear-gradient(to right, #ff0055, #ff66cc);
+    color: white;
+    box-shadow: 0 0 15px pink;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+.no {
+    background: #444;
+    color: white;
+    position: absolute;
+}
+
+/* Floating love */
+.love-float {
+    position: fixed;
+    font-size: 28px;
+    animation: rise 6s linear forwards;
+    z-index: 1000;
+}
+
+@keyframes rise {
+    from { bottom: -50px; opacity: 1; }
+    to { bottom: 110%; opacity: 0; }
+}
+
+/* Background bubbles */
+.bg-bubble {
+    position: fixed;
+    font-size: 20px;
+    opacity: 0.5;
+    animation: rise 12s linear infinite;
+    z-index: 0;
+}
+
+.message {
+    font-size: 20px;
+    color: #ffd1dc;
+    margin-top: 20px;
+}
+
+/* Final background */
+.love-bg {
+    background:
+        linear-gradient(rgba(255,182,193,0.8), rgba(255,105,180,0.8)),
+        url("https://images.unsplash.com/photo-1517841905240-472988babdf9");
+    background-size: cover;
+    background-position: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">A ROMANTIC PROPOSAL FROM : ALBERT JUSTIN MARANDYY</div>
+
+<div class="watermark">
+    🌹🎈 <span>ALBERT JUSTIN</span>
+    <span style="font-size:20px;">WEDS</span>
+    <span>PRIYANKA GHIMIRE</span> 🎈🌹
+</div>
+
+<!-- INTRO -->
+<div class="section active" id="intro">
+    <p><b>My dear wifey,</b></p>
+    <p>
+        I am extremely sorry for hurting you in a way that I should never have done.
+        I understand the pain I caused, and I truly regret it from my heart.
+    </p>
+    <p>
+        If there ever comes a time when you feel you can forgive me and feel safe loving me again,
+        I would be grateful beyond words.
+    </p>
+    <p>
+        Until then, I respect your feelings and your space completely.
+    </p>
+    <button class="btn yes" onclick="next('q1')">Continue ❤️</button>
+</div>
+
+<!-- QUESTION 1 -->
+<div class="section" id="q1">
+    <div class="question">
+        Can you forgive me my dearest Wifeey? ❤️
+    </div>
+    <button class="btn yes" onclick="q1yes()">YES</button>
+    <button class="btn no" onclick="q1No()">NO</button>
+    <div id="msg1" class="message"></div>
+</div>
+
+<!-- QUESTION 2 -->
+<div class="section" id="q2">
+    <div class="question">
+        Do you remember how we cried for each other because we loved so deeply?<br><br>
+        Priyanka Ghimire, my wifey,<br>
+        will you choose me again—slowly, safely—and be mine forever? ❤️
+    </div>
+    <button class="btn yes" onclick="next('q3')">YES</button>
+    <button class="btn no" onclick="q2No()">NO</button>
+    <div id="msg2" class="message"></div>
+</div>
+
+<!-- QUESTION 3 -->
+<div class="section" id="q3">
+    <div class="question">
+        Will you marry me PRIYANKA GHIMIRE, MY WIFEEY? 💍
+    </div>
+    <button class="btn yes" onclick="finalYes()">YES</button>
+    <button class="btn no" id="runNo">NO</button>
+</div>
+
+<!-- FINAL -->
+<div class="section" id="final">
+    <h2>💖 💍 💖</h2>
+    <p class="question">
+        Thank you for choosing me for a lifetime.<br>
+        I will always be yours forever, my wifey ❤️
+    </p>
+</div>
+
+<script>
+let q1NoCount = 0;
+let q2NoCount = 0;
+
+function next(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function q1yes() {
+    for (let i = 0; i < 15; i++) {
+        let love = document.createElement("div");
+        love.className = "love-float";
+        love.innerHTML = "❤️💖🎈";
+        love.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(love);
+        setTimeout(() => love.remove(), 6000);
+    }
+    setTimeout(() => next('q2'), 1500);
+}
+
+/* ✅ MODIFIED ONLY THIS FUNCTION */
+function q1No() {
+    const msgs = [
+        "Please Maan Jaona, Mera Pyaar sachha he!!! 😢",
+        "I loveee Youuu Sooo Muchhh my Wifey 😭❤️"
+    ];
+    document.getElementById("msg1").innerText = msgs[q1NoCount % 2];
+    q1NoCount++;
+}
+
+function q2No() {
+    const msgs = [
+        "Please Maan Jaona, Mera Pyaar sachha he!!! 😢",
+        "I loveee Youuu Sooo Muchhh my Wifey 😭❤️"
+    ];
+    document.getElementById("msg2").innerText = msgs[q2NoCount % 2];
+    q2NoCount++;
+}
+
+function finalYes() {
+    document.body.classList.add("love-bg");
+    next('final');
+}
+
+/* NO button runaway */
+const runBtn = document.getElementById("runNo");
+runBtn.addEventListener("mouseover", () => {
+    runBtn.style.left = Math.random() * 80 + "vw";
+    runBtn.style.top = Math.random() * 80 + "vh";
+});
+
+/* Background hearts */
+setInterval(() => {
+    let b = document.createElement("div");
+    b.className = "bg-bubble";
+    b.innerHTML = "💗";
+    b.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 12000);
+}, 800);
+</script>
+
+</body>
+</html>
